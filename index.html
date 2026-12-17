@@ -36,7 +36,80 @@
 .stat strong{font-size:24px;display:block}
 footer a{color:#b8c2cf;margin:0 8px}
 @media(max-width:950px){.filters2{grid-template-columns:repeat(2,1fr)}}
-/* ================= RESPONSIVE ================= */ @media(max-width:950px){ .hero{ grid-template-columns:1fr; } .hero-art{ display:none; } .brands{ grid-template-columns:repeat(3,1fr); } .filters{ grid-template-columns:repeat(2,1fr); } .cars{ grid-template-columns:repeat(2,1fr); } } @media(max-width:600px){ .nav{ padding:10px 14px; } .logo{ font-size:25px; } .nav-btn{ padding:9px; font-size:12px; } .hero{ padding-top:45px; } .hero h1{ letter-spacing:-3px; } .brands{ grid-template-columns:repeat(2,1fr); } .filters{ grid-template-columns:1fr; } .cars{ grid-template-columns:1fr; } .form-grid{ grid-template-columns:1fr; } .field.full{ grid-column:auto; } } </style> </head> <body> <header> <div class="nav">
+/* ================= RESPONSIVE ================= */ @media(max-width:950px){ .hero{ grid-template-columns:1fr; } .hero-art{ display:none; } .brands{ grid-template-columns:repeat(3,1fr); } .filters{ grid-template-columns:repeat(2,1fr); } .cars{ grid-template-columns:repeat(2,1fr); } } @media(max-width:600px){ .nav{ padding:10px 14px; } .logo{ font-size:25px; } .nav-btn{ padding:9px; font-size:12px; } .hero{ padding-top:45px; } .hero h1{ letter-spacing:-3px; } .brands{ grid-template-columns:repeat(2,1fr); } .filters{ grid-template-columns:1fr; } .cars{ grid-template-columns:1fr; } .form-grid{ grid-template-columns:1fr; } .field.full{ grid-column:auto; } } /* ===== TEMA CHIARO PULITO TIPO SUBITO ===== */
+:root{--bg:#f4f6f8;--panel:#ffffff;--panel2:#eef2f6;--line:#dbe2ea;--text:#1c2b3a;--muted:#64748b;--blue:#f9423a;--blue2:#e02e26;--lime:#f9423a;--red:#e02e26;--green:#25d366;--gold:#f5a623}
+body{background:#f4f6f8;color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,Helvetica,sans-serif}
+header{background:#ffffff;backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(28,43,58,.06)}
+.logo{color:var(--text);font-style:normal;letter-spacing:-1px}
+.logo .car{background:none;-webkit-background-clip:initial;background-clip:initial;color:#f9423a}
+.logo .wars{background:none;-webkit-background-clip:initial;background-clip:initial;color:#1c2b3a}
+.f1-under-logo{color:var(--muted);font-style:normal}
+.nav-btn{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px}
+.nav-btn:hover{border-color:#f9423a;color:#f9423a}
+.nav-btn.admin{color:#f9423a}
+.hero{padding:38px 20px 24px}
+.eyebrow{color:#f9423a}
+.hero h1{letter-spacing:-2px;color:var(--text)}
+.hero h1 span{background:none;-webkit-background-clip:initial;background-clip:initial;color:#f9423a}
+.hero p{color:var(--muted)}
+.primary{background:#f9423a;border-radius:999px;box-shadow:0 4px 14px rgba(249,66,58,.28)}
+.primary:hover{background:#e02e26}
+.secondary{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px}
+.hero-art{background:linear-gradient(145deg,#fff1f0,#eef4fb);border:1px solid var(--line)}
+.hero-art::before{color:rgba(28,43,58,.05)}
+.hero-car{filter:none}
+.search-panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px rgba(28,43,58,.06)}
+.search-input input{background:#f8fafc;color:var(--text);border:1px solid var(--line);border-radius:999px}
+.search-input input:focus{border-color:#f9423a;background:#fff}
+.quick button{background:#f1f5f9;color:#475569;border:1px solid var(--line)}
+.quick button.active,.quick button:hover{background:#f9423a;border-color:#f9423a;color:#fff}
+.section-head h2{color:var(--text)}
+.brand-search input{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px}
+.brand{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:12px}
+.brand:hover{border-color:#f9423a;box-shadow:0 4px 14px rgba(28,43,58,.08)}
+.brand.active{background:#f9423a;border-color:#f9423a;color:#fff}
+.brand-num{color:#94a3b8}
+.filters select,.filters2 input,.filters2 select{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px}
+.filters select:focus,.filters2 input:focus,.filters2 select:focus{border-color:#f9423a;outline:none}
+.results-count{color:var(--muted)}
+.results-count strong{color:var(--text)}
+.car-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(28,43,58,.05)}
+.car-card:hover{transform:translateY(-3px);border-color:#cbd5e1;box-shadow:0 10px 26px rgba(28,43,58,.12)}
+.car-image{background:linear-gradient(160deg,#eef4fb,#f8fafc)}
+.car-emoji{filter:none}
+.car-tag{background:#f9423a;color:#fff}
+.car-brand{color:#f9423a}
+.car-title{color:var(--text)}
+.spec{color:#475569;background:#eef2f6}
+.car-bottom{border-top:1px solid #e8edf2}
+.price{color:#f9423a;font-size:25px}
+.price small{color:var(--muted)}
+.contact{background:#25d366;color:#fff;border-radius:999px}
+.delete{background:#fff1f0;color:#e02e26}
+.fav-btn{background:rgba(255,255,255,.92);color:#94a3b8;box-shadow:0 2px 8px rgba(28,43,58,.15)}
+.fav-btn.on{color:#f9423a}
+.badge-verified{background:#e7f8ee;color:#128c4a;border:1px solid #b6e7c8}
+.badge-pending{background:#fff6e0;color:#b97d0a}
+.card-actions button,.card-actions a{background:#f1f5f9;color:var(--text);border:1px solid var(--line);border-radius:999px}
+.card-actions .wa{background:#25d366;color:#fff;border:0}
+.toolbar button{background:#fff;color:var(--text);border:1px solid var(--line)}
+.toolbar button.active{background:#f9423a;border-color:#f9423a;color:#fff}
+.saved-item{background:#fff;border:1px solid var(--line)}
+.modal{background:rgba(28,43,58,.5)}
+.modal-box{background:#fff;border:1px solid var(--line);color:var(--text);box-shadow:0 24px 60px rgba(28,43,58,.25)}
+.close{background:#eef2f6;color:var(--text)}
+.field label{color:#475569}
+.field input,.field select,.field textarea{background:#f8fafc;color:var(--text);border:1px solid var(--line)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#f9423a;outline:none;background:#fff}
+.login-info{background:#f8fafc;border:1px solid var(--line);color:var(--muted)}
+.empty{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.empty strong{color:var(--text)}
+.toast{background:#1c2b3a;color:#fff;border:0;box-shadow:0 12px 30px rgba(28,43,58,.3)}
+.stat{background:#f8fafc;border:1px solid var(--line)}
+footer{color:var(--muted);border-top:1px solid var(--line);background:#fff}
+footer a{color:#475569}
+@media(max-width:600px){.hero{padding-top:28px}.nav-actions{flex-wrap:wrap;justify-content:flex-end}}
+</style> </head> <body> <header> <div class="nav">
     <button class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
         <span class="car">CAR</span>
         <span class="wars">WARS</span>
