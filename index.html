@@ -109,6 +109,35 @@ header{background:#ffffff;backdrop-filter:none;border-bottom:1px solid var(--lin
 footer{color:var(--muted);border-top:1px solid var(--line);background:#fff}
 footer a{color:#475569}
 @media(max-width:600px){.hero{padding-top:28px}.nav-actions{flex-wrap:wrap;justify-content:flex-end}}
+
+/* ===== SWIPE TINDER AUTO ===== */
+.swipe-section{max-width:760px;margin:0 auto 45px;padding:0 16px}
+.swipe-head{text-align:center;margin-bottom:14px}.swipe-head h2{margin:0;font-size:34px;letter-spacing:-1px}.swipe-head p{color:var(--muted);margin:6px 0 0}
+.swipe-progress{height:8px;background:#e5eaf0;border-radius:99px;overflow:hidden;margin:14px 0 8px}.swipe-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f9423a,#ff7a59);border-radius:99px;transition:width .35s}
+.swipe-counter{text-align:center;color:var(--muted);font-weight:800;font-size:13px;margin-bottom:12px}
+.swipe-deck{position:relative;height:min(640px,78vh);min-height:520px;touch-action:none;user-select:none;-webkit-user-select:none}
+.swipe-card{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 24px 55px rgba(28,43,58,.18);display:flex;flex-direction:column;will-change:transform}
+.swipe-card.behind{transform:scale(.95) translateY(14px);opacity:.75;pointer-events:none}
+.swipe-card.flying{transition:transform .38s ease,opacity .38s ease}
+.swipe-photo{flex:1;min-height:0;position:relative;background:linear-gradient(145deg,#fff1f0,#eef4ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.swipe-photo img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.swipe-emoji{font-size:150px;filter:drop-shadow(0 24px 24px rgba(28,43,58,.25))}
+.swipe-stamp{position:absolute;top:22px;padding:8px 14px;border:4px solid;border-radius:10px;font-size:26px;font-weight:1000;letter-spacing:1px;opacity:0;pointer-events:none;background:rgba(255,255,255,.82)}
+.swipe-stamp.like{left:18px;color:#12a150;border-color:#12a150;transform:rotate(-12deg)}
+.swipe-stamp.nope{right:18px;color:#f9423a;border-color:#f9423a;transform:rotate(12deg)}
+.swipe-info{padding:18px 20px 16px;background:#fff}
+.swipe-brand{color:#f9423a;font-size:12px;font-weight:1000;letter-spacing:1.4px;text-transform:uppercase}
+.swipe-title{font-size:30px;font-weight:1000;letter-spacing:-.6px;margin:3px 0 8px}
+.swipe-price{font-size:30px;font-weight:1000;color:#f9423a;margin:8px 0 12px}
+.swipe-actions{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px}
+.swipe-btn{width:68px;height:68px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:30px;box-shadow:0 12px 28px rgba(28,43,58,.16);transition:transform .15s}
+.swipe-btn:hover{transform:scale(1.08)}.swipe-btn:active{transform:scale(.94)}
+.swipe-btn.no{color:#f9423a}.swipe-btn.yes{color:#fff;background:linear-gradient(135deg,#ff5a4e,#f9423a);border:0}
+.swipe-btn.small{width:52px;height:52px;font-size:21px}
+.swipe-end{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 55px rgba(28,43,58,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:12px}
+.swipe-end .big{font-size:72px}.swipe-end h3{margin:0;font-size:28px}.swipe-end p{color:var(--muted);margin:0}
+.swipe-hint{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+@media(max-width:600px){.swipe-deck{height:72vh;min-height:500px}.swipe-title{font-size:25px}.swipe-price{font-size:26px}.swipe-btn{width:62px;height:62px}}
 </style> </head> <body> <header> <div class="nav">
     <button class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
         <span class="car">CAR</span>
@@ -120,6 +149,7 @@ footer a{color:#475569}
     <div class="nav-actions">
 
         <button class="nav-btn" onclick="scrollToBrands()">Marche</button>
+        <button class="nav-btn" onclick="openSwipe()">🔥 Swipe</button>
         <button class="nav-btn" id="favNav" onclick="toggleFavoritesOnly()">❤️ Preferiti</button>
         <button class="nav-btn" id="accountButton" onclick="openAccount()">👤 Accedi</button>
 
@@ -170,6 +200,10 @@ footer a{color:#475569}
 
         <button class="secondary" onclick="openPublish()">
             ➕ Pubblica annuncio
+        </button>
+
+        <button class="secondary" onclick="openSwipe()">
+            🔥 Swipe auto
         </button>
 
     </div>
@@ -223,7 +257,21 @@ footer a{color:#475569}
 
 </div>
 
-</section> <section class="section" id="brandsSection">
+</section> 
+<section class="swipe-section hidden" id="swipeSection">
+  <div class="swipe-head"><h2>🔥 Swipe auto</h2><p>Trascina a destra se ti piace, a sinistra per scartarla.</p></div>
+  <div class="swipe-progress"><i id="swipeProgress"></i></div>
+  <div class="swipe-counter" id="swipeCounter"></div>
+  <div class="swipe-deck" id="swipeDeck"></div>
+  <div class="swipe-actions" id="swipeActions">
+    <button class="swipe-btn small" onclick="swipeUndo()" title="Indietro">↩️</button>
+    <button class="swipe-btn no" onclick="swipeDecide(false)" title="Scarta">✕</button>
+    <button class="swipe-btn small" onclick="swipeDetail()" title="Dettaglio">ℹ️</button>
+    <button class="swipe-btn yes" onclick="swipeDecide(true)" title="Preferita">❤️</button>
+  </div>
+  <div class="swipe-hint">← scarta &nbsp;·&nbsp; preferita → &nbsp;·&nbsp; funziona anche con le frecce della tastiera</div>
+</section>
+<section class="section" id="brandsSection">
 <div class="section-head">
 
     <div>
@@ -626,7 +674,7 @@ function saveAds(){} /* ========================================================
  const priceMaxOK=!priceMax||Number(ad.price)<=priceMax;
  const yearOK=!yearMin||Number(ad.year||0)>=yearMin;
  const gearboxOK=!gearbox||ad.gearbox===gearbox;
- const cityOK=!city||String(ad.city||"").toLowerCase().includes(city); let quickOK=true; if(quickFilter){ if(quickFilter==="SUV"){ quickOK=ad.body==="SUV"; } else if(quickFilter==="Elettrica"){ quickOK=ad.fuel==="Elettrica"; } else if(quickFilter==="Sportiva"){ quickOK= ["BMW","Audi","Mercedes-Benz","Alfa Romeo", "Porsche","Ferrari","Lamborghini","McLaren", "Maserati","Abarth"].includes(ad.brand); } else if(quickFilter==="Premium"){ quickOK= ["BMW","Audi","Mercedes-Benz","Lexus", "Porsche","Maserati","Bentley","Aston Martin", "Ferrari","Lamborghini"].includes(ad.brand); } else if(quickFilter==="Italiana"){ quickOK= ["Fiat","Alfa Romeo","Lancia","Abarth", "Ferrari","Lamborghini","Maserati"].includes(ad.brand); } } return ( searchOK && brandOK && fuelOK && bodyOK && priceOK && kmOK && regionOK && quickOK && priceMinOK && priceMaxOK && yearOK && gearboxOK && cityOK ); }); const sort=document.getElementById("sort").value; if(sort==="price-asc")filtered.sort((a,b)=>a.price-b.price); else if(sort==="price-desc")filtered.sort((a,b)=>b.price-a.price); else if(sort==="km-asc")filtered.sort((a,b)=>a.km-b.km); else if(sort==="year-desc")filtered.sort((a,b)=>(b.year||0)-(a.year||0)); else if(sort==="newest")filtered.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)); document.getElementById("count") .textContent=filtered.length; const container = document.getElementById("cars"); if(!filtered.length){ container.innerHTML=` <div class="empty"> <strong>😕 Nessun annuncio trovato</strong> Prova a modificare i filtri o pubblica una nuova auto. </div> `; return; } container.innerHTML = filtered.map(renderCard).join(""); } function renderCard(ad){ const image = ad.image ? `<img src="${ad.image}" alt="${escapeHTML(ad.brand+" "+ad.model)}">` : `<div class="car-emoji">🚗</div>`; const mine = isAdmin() || (currentUser && String(ad.sellerId)===String(currentUser.id));
+ const cityOK=!city||String(ad.city||"").toLowerCase().includes(city); let quickOK=true; if(quickFilter){ if(quickFilter==="SUV"){ quickOK=ad.body==="SUV"; } else if(quickFilter==="Elettrica"){ quickOK=ad.fuel==="Elettrica"; } else if(quickFilter==="Sportiva"){ quickOK= ["BMW","Audi","Mercedes-Benz","Alfa Romeo", "Porsche","Ferrari","Lamborghini","McLaren", "Maserati","Abarth"].includes(ad.brand); } else if(quickFilter==="Premium"){ quickOK= ["BMW","Audi","Mercedes-Benz","Lexus", "Porsche","Maserati","Bentley","Aston Martin", "Ferrari","Lamborghini"].includes(ad.brand); } else if(quickFilter==="Italiana"){ quickOK= ["Fiat","Alfa Romeo","Lancia","Abarth", "Ferrari","Lamborghini","Maserati"].includes(ad.brand); } } return ( searchOK && brandOK && fuelOK && bodyOK && priceOK && kmOK && regionOK && quickOK && priceMinOK && priceMaxOK && yearOK && gearboxOK && cityOK ); }); const sort=document.getElementById("sort").value; if(sort==="price-asc")filtered.sort((a,b)=>a.price-b.price); else if(sort==="price-desc")filtered.sort((a,b)=>b.price-a.price); else if(sort==="km-asc")filtered.sort((a,b)=>a.km-b.km); else if(sort==="year-desc")filtered.sort((a,b)=>(b.year||0)-(a.year||0)); else if(sort==="newest")filtered.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)); window.lastFiltered=filtered; document.getElementById("count") .textContent=filtered.length; const container = document.getElementById("cars"); if(!filtered.length){ container.innerHTML=` <div class="empty"> <strong>😕 Nessun annuncio trovato</strong> Prova a modificare i filtri o pubblica una nuova auto. </div> `; return; } container.innerHTML = filtered.map(renderCard).join(""); } function renderCard(ad){ const image = ad.image ? `<img src="${ad.image}" alt="${escapeHTML(ad.brand+" "+ad.model)}">` : `<div class="car-emoji">🚗</div>`; const mine = isAdmin() || (currentUser && String(ad.sellerId)===String(currentUser.id));
  const admin = mine ? ` <button class="delete" data-edit="${ad.id}" title="Modifica" > ✏️ </button> <button class="delete" data-delete="${ad.id}" title="Elimina" > 🗑️ </button> ` : ""; return ` <article class="car-card"> <div class="car-image" data-detail="${ad.id}" style="cursor:pointer">
  <button class="fav-btn ${getFavorites().includes(String(ad.id))?"on":""}" data-fav="${ad.id}" title="Preferito">${getFavorites().includes(String(ad.id))?"❤️":"🤍"}</button> <div class="car-tag"> ${ad.fuel==="Elettrica"?"⚡ ELETTRICA":"CAR WARS"} </div> ${image} </div> <div class="car-content"> <div class="car-brand"> ${escapeHTML(ad.brand)} </div> <div class="car-title" data-detail="${ad.id}" style="cursor:pointer"> ${escapeHTML(ad.model)} </div> <div class="specs"> <span class="spec"> 📅 ${ad.year || "—"} </span> <span class="spec"> 🛣️ ${Number(ad.km||0).toLocaleString("it-IT")} km </span> <span class="spec"> ⛽ ${escapeHTML(ad.fuel)} </span> <span class="spec"> 🚘 ${escapeHTML(ad.body)} </span> <span class="spec"> 📍 ${escapeHTML(ad.region)}${ad.city?" · "+escapeHTML(ad.city):""} </span>
  ${ad.gearbox?`<span class="spec">⚙️ ${escapeHTML(ad.gearbox)}</span>`:""}
@@ -741,5 +789,93 @@ async function moderateAd(id,status){ const r=await fetch(SUPABASE_URL+"/rest/v1
  showToast(status==="approved"?"✅ Annuncio approvato":"✕ Annuncio rifiutato"); await fetchAds(); openAdminTools(); }
 function exportBackup(){ const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),annunci:ads},null,2)],{type:"application/json"});
  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="car-wars-backup-annunci.json"; a.click(); URL.revokeObjectURL(a.href); }
+
+/* ===== SWIPE TINDER AUTO ===== */
+let swipeDeck=[],swipeIndex=0,swipeHistory=[];
+function openSwipe(){
+  const base=(window.lastFiltered&&window.lastFiltered.length?window.lastFiltered:ads).filter(a=>a.status==="approved"||isAdmin());
+  swipeDeck=[...base]; swipeIndex=0; swipeHistory=[];
+  document.getElementById("swipeSection").classList.remove("hidden");
+  renderSwipe();
+  document.getElementById("swipeSection").scrollIntoView({behavior:"smooth"});
+}
+function swipeCardHTML(ad,behind){
+  const img=ad.image?`<img src="${ad.image}" alt="${escapeHTML(ad.brand+" "+ad.model)}" draggable="false">`:`<div class="swipe-emoji">🚗</div>`;
+  const wa=ad.phone?`<a class="wa" href="https://wa.me/${ad.phone.replace(/[^\d]/g,"")}?text=${encodeURIComponent("Ciao, sono interessato a "+ad.brand+" "+ad.model+" su CAR WARS")}" target="_blank" rel="noopener" onpointerdown="event.stopPropagation()">💬 WhatsApp</a>`:"";
+  return `<article class="swipe-card${behind?" behind":""}" ${behind?"":'id="swipeTop"'}>
+    <div class="swipe-photo">${img}<div class="swipe-stamp like">MI PIACE</div><div class="swipe-stamp nope">PASSO</div></div>
+    <div class="swipe-info">
+      <div class="swipe-brand">${escapeHTML(ad.brand)}${ad.verified?" · ✓ verificato":""}</div>
+      <div class="swipe-title">${escapeHTML(ad.model)}</div>
+      <div class="specs"><span class="spec">📅 ${ad.year||"—"}</span><span class="spec">🛣️ ${Number(ad.km||0).toLocaleString("it-IT")} km</span><span class="spec">⛽ ${escapeHTML(ad.fuel)}</span><span class="spec">🚘 ${escapeHTML(ad.body)}</span>${ad.gearbox?`<span class="spec">⚙️ ${escapeHTML(ad.gearbox)}</span>`:""}<span class="spec">📍 ${escapeHTML(ad.region)}${ad.city?" · "+escapeHTML(ad.city):""}</span></div>
+      <div class="swipe-price">${Number(ad.price).toLocaleString("it-IT")} €</div>
+      <div class="card-actions"><button onpointerdown="event.stopPropagation()" onclick="openDetail('${ad.id}')">ℹ️ Dettaglio</button>${wa}</div>
+    </div></article>`;
+}
+function renderSwipe(){
+  const deck=document.getElementById("swipeDeck"),counter=document.getElementById("swipeCounter"),bar=document.getElementById("swipeProgress");
+  const total=swipeDeck.length,left=Math.max(0,total-swipeIndex);
+  bar.style.width=total?((swipeIndex/total)*100)+"%":"0";
+  if(!total){counter.textContent="Nessuna auto da mostrare";deck.innerHTML=`<div class="swipe-end"><div class="big">😕</div><h3>Nessuna auto</h3><p>Prova a cambiare i filtri.</p><button class="primary" onclick="resetFilters();openSwipe()">↺ Azzera filtri</button></div>`;return;}
+  if(swipeIndex>=total){
+    counter.textContent=`Mazzo finito · ${total} auto viste`;
+    const favs=getFavorites().length;
+    deck.innerHTML=`<div class="swipe-end"><div class="big">🏁</div><h3>Hai visto tutte le auto!</h3><p>Hai ${favs} preferit${favs===1?"a":"e"} salvate.</p><button class="primary" onclick="openSwipe()">↺ Ricomincia il mazzo</button><button class="secondary" onclick="toggleFavoritesOnly()">❤️ Vedi le preferite</button></div>`;
+    return;
+  }
+  counter.textContent=`Auto ${swipeIndex+1} di ${total} · ${left} rimaste`;
+  deck.innerHTML=(swipeDeck[swipeIndex+1]?swipeCardHTML(swipeDeck[swipeIndex+1],true):"")+swipeCardHTML(swipeDeck[swipeIndex],false);
+  attachSwipeDrag();
+}
+function attachSwipeDrag(){
+  const card=document.getElementById("swipeTop"); if(!card)return;
+  let startX=0,startY=0,dx=0,dy=0,dragging=false;
+  const like=card.querySelector(".swipe-stamp.like"),nope=card.querySelector(".swipe-stamp.nope");
+  card.addEventListener("pointerdown",e=>{
+    if(e.target.closest("a,button"))return;
+    dragging=true;startX=e.clientX;startY=e.clientY;dx=0;dy=0;
+    card.setPointerCapture(e.pointerId);card.style.transition="none";
+  });
+  card.addEventListener("pointermove",e=>{
+    if(!dragging)return;dx=e.clientX-startX;dy=e.clientY-startY;
+    card.style.transform=`translate(${dx}px,${dy*.35}px) rotate(${dx/16}deg)`;
+    like.style.opacity=Math.max(0,Math.min(1,dx/90));
+    nope.style.opacity=Math.max(0,Math.min(1,-dx/90));
+  });
+  const end=()=>{
+    if(!dragging)return;dragging=false;
+    if(dx>95)flySwipe(true);else if(dx<-95)flySwipe(false);
+    else{card.style.transition="transform .3s ease";card.style.transform="";like.style.opacity=0;nope.style.opacity=0;}
+  };
+  card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
+}
+function flySwipe(liked){
+  const card=document.getElementById("swipeTop"); if(!card)return;
+  const ad=swipeDeck[swipeIndex];
+  card.classList.add("flying");
+  card.style.transform=`translate(${liked?window.innerWidth:-window.innerWidth}px,-40px) rotate(${liked?22:-22}deg)`;
+  card.style.opacity="0";
+  setTimeout(()=>applySwipe(liked,ad),360);
+}
+function applySwipe(liked,ad){
+  swipeHistory.push({index:swipeIndex,liked,id:String(ad.id),wasFav:getFavorites().includes(String(ad.id))});
+  if(liked){
+    let f=getFavorites(); if(!f.includes(String(ad.id))){f.push(String(ad.id));localStorage.setItem("carwars_favorites",JSON.stringify(f));}
+    showToast("❤️ Aggiunta alle preferite");
+  }
+  swipeIndex++; renderSwipe(); renderAds();
+}
+function swipeDecide(liked){ if(swipeIndex<swipeDeck.length) flySwipe(liked); }
+function swipeDetail(){ const ad=swipeDeck[swipeIndex]; if(ad)openDetail(ad.id); }
+function swipeUndo(){
+  const last=swipeHistory.pop(); if(!last)return;
+  if(last.liked&&!last.wasFav){localStorage.setItem("carwars_favorites",JSON.stringify(getFavorites().filter(x=>x!==last.id)));}
+  swipeIndex=last.index; renderSwipe(); renderAds();
+}
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("swipeSection").classList.contains("hidden"))return;
+  if(e.key==="ArrowRight")swipeDecide(true);
+  if(e.key==="ArrowLeft")swipeDecide(false);
+});
 /* ========================================================= AVVIO ========================================================= */ localStorage.setItem("carwars_visits",String(Number(localStorage.getItem("carwars_visits")||0)+1));
 fillBrandSelect(); renderBrands(); renderAds(); loadUser().then(()=>fetchAds()); </script> </body> </html>
